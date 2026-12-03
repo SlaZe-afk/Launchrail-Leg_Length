@@ -13,11 +13,12 @@ safety_factor = st.slider("Safety Factor", min_value=1.0, max_value=5.0, value=2
 rail_mass = rail_length * 7.75
 
 total_rail_weight = st.slider("Total Rail Weight (kg)", min_value=0.0, max_value=300.0, value=155.0, step=0.1)
+total_base_mass = st.slider("Total Base Mass (incl. Hydraulic system etc. , kg)", min_value=0.0, max_value=500.0, value=100.0, step=0.5)
 
 Center_of_mass_RR_distance = ((rocket_mass * rail_length) + ((rail_length/2)*total_rail_weight))/(rocket_mass + total_rail_weight)
 d_2 = np.cos(np.radians(max_angle))*Center_of_mass_RR_distance
 
-d_1 = (d_2*(rocket_mass + total_rail_weight))/((leg_mass + total_weights) + (rocket_mass + total_rail_weight))
+d_1 = (d_2*(rocket_mass + total_rail_weight))/((leg_mass + total_weights + total_base_mass) + (rocket_mass + total_rail_weight))
 
 Beinlänge = np.sqrt(2)*d_1 * safety_factor
 
